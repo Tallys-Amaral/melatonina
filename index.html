@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snippet Botão Único e Rastreamento</title>
+    
+    <!-- TAG GLOBAL DO GOOGLE ADS (Necessário para a função gtag_report_conversion funcionar) -->
+    <!-- ID da conta: AW-17758901352 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17758901352"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-17758901352');
+    </script>
+
+    <!-- 2. SNIPPET DE CONVERSÃO (RASTREIO DE CLIQUE) -->
+    <!-- Função que dispara o evento de conversão ANTES de redirecionar para o link da Monetizze -->
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        // DISPARO DO EVENTO: Usa seu ID e seu Label de Conversão (AfuXCP6ez8gbEOiojZRC)
+        gtag('event', 'conversion', {
+            'send_to': 'AW-17758901352/AfuXCP6ez8gbEOiojZRC', 
+            'value': 1.0,
+            'currency': 'BRL',
+            'transaction_id': '',
+            'event_callback': callback
+        });
+        return false; // Espera o pixel disparar antes de redirecionar
+      }
+    </script>
+
+    <style>
+        /* Estilos base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary-green: #25d366;
+        }
+
+        /* Botão Principal - Responsividade garantida */
+        .btn-green {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 18px 30px;
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%; /* Ocupa 100% da largura do contêiner em mobile */
+            max-width: 400px; /* Limite de largura para desktop */
+            text-align: center;
+        }
+        .btn-green:hover { background-color: #20bd5a; transform: scale(1.02); }
+
+        /* Estilos da seção */
+        .offers { 
+            padding: 50px 20px; 
+            background: white; 
+            text-align: center; 
+        }
+        
+        /* Contêiner do Botão: Centraliza o botão na tela */
+        .button-container {
+            margin: 0 auto;
+            max-width: 400px; /* Garante que o contêiner não exceda 400px no desktop */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SEÇÃO CONTENDO APENAS O BOTÃO SOLICITADO -->
+    <section class="offers" id="ofertas">
+        
+        <!-- O DIV do contêiner centraliza o botão na tela e limita sua largura -->
+        <div class="button-container"> 
+             <!-- BOTÃO ÚNICO com o texto corrigido, LINK RAIZ e RASTREAMENTO DE CLIQUE -->
+             <button class="btn-green" 
+                    onclick="return gtag_report_conversion('https://app.monetizze.com.br/r/AFZ25639960')">
+                GARANTIR MINHA OFERTA AGORA
+            </button>
+        </div>
+    </section>
+
+</body>
+</html>
